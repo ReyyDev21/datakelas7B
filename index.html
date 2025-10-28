@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pelaporan Pelanggaran - SMP Prima Cendekia Islami</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 25px;
+            text-align: center;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            margin-bottom: 25px;
+            position: relative;
+        }
+        
+        .school-logo {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .school-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 50%;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            border: 3px solid #27ae60;
+        }
+        
+        h1 {
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+        
+        .school-name {
+            font-size: 18px;
+            color: #27ae60;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .contact-info {
+            background: linear-gradient(135deg, #3498db, #2c3e50);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            margin: 20px 0;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .contact-info h2 {
+            margin-bottom: 15px;
+            font-size: 22px;
+        }
+        
+        .whatsapp-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .whatsapp-link {
+            display: inline-block;
+            background-color: #25D366;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .whatsapp-link:hover {
+            background-color: #128C7E;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+        }
+        
+        .report-form {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            border-color: #3498db;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+        }
+        
+        textarea {
+            height: 120px;
+            resize: vertical;
+        }
+        
+        .submit-btn {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: bold;
+            width: 100%;
+            transition: all 0.3s;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+        }
+        
+        .submit-btn:disabled {
+            background: #95a5a6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            padding: 20px;
+            color: white;
+            font-size: 14px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+        
+        .info-box {
+            background-color: #e8f4fc;
+            border-left: 4px solid #3498db;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .loading {
+            display: none;
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .spinner {
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid #3498db;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .success-message {
+            display: none;
+            background: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #28a745;
+        }
+        
+        .error-message {
+            display: none;
+            background: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #dc3545;
+        }
+
+        .system-info {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .contact-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 10px 0;
+        }
+
+        .multi-user-info {
+            background: #e8f5e8;
+            border-left: 4px solid #4CAF50;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .islamic-decoration {
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+            color: white;
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+            margin: 10px 0;
+            font-style: italic;
+        }
+
+        .developer-credit {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(52, 152, 219, 0.9);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .footer-credit {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            font-size: 12px;
+        }
+
+        .team-credits {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+
+        .credit-badge {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 8px 12px;
+            border-radius: 15px;
+            font-size: 11px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .friends-section {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .friends-title {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .friends-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .friend-card {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .friend-card.best-friend {
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+        }
+
+        .friend-card.partner {
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .report-form {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 20px;
+            }
+            
+            .school-name {
+                font-size: 16px;
+            }
+
+            .developer-credit {
+                position: relative;
+                top: 0;
+                right: 0;
+                margin: 10px auto;
+                display: inline-block;
+            }
+
+            .friends-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .school-logo {
+                width: 100px;
+                height: 100px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="developer-credit">
+                👨‍💻 Developed by Fairel
+            </div>
+            <div class="school-logo">
+                <img src="https://i.imgur.com/YFdtn9f.jpeg" alt="Logo SMP Prima Cendekia Islami" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgdmlld0JveD0iMCAwIDEyMCAxMjAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIiByeD0iNjAiIGZpbGw9IiMyN0FFNjAiLz4KPHRleHQgeD0iNjAiIHk9IjYwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTQiIGZpbGw9IndoaXRlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkeT0iMC4zNWVtIj5TTVA8L3RleHQ+Cjx0ZXh0IHg9IjYwIiB5PSI3NSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE0IiBmaWxsPSJ3aGl0ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZHk9IjAuMzVlbSI+UHJpbWE8L3RleHQ+Cjx0ZXh0IHg9IjYwIiB5PSI5MCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE0IiBmaWxsPSJ3aGl0ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZHk9IjAuMzVlbSI+Q2VuZGVraWE8L3RleHQ+Cjwvc3ZnPgo='">
+            </div>
+            <div class="school-name">SMP PRIMA CENDEKIA ISLAMI</div>
+            <h1>Sistem Pelaporan Pelanggaran Sekolah</h1>
+            <p>Laporkan pelanggaran yang terjadi di lingkungan sekolah</p>
+        </header>
+        
+        <div class="contact-info">
+            <h2>Kontak Guru Penanggung Jawab</h2>
+            
+            <div class="contact-card">
+                <p><strong>Nama:</strong> Guru Anisa</p>
+                <p><strong>📱 Nomor WhatsApp Penerima:</strong> 628996796810</p>
+            </div>
+
+            <div class="multi-user-info">
+                <p><strong>👥 UNTUK SEMUA ORANG:</strong> Website ini bisa digunakan oleh siapapun dari nomor WhatsApp berbeda!</p>
+                <p><strong>🎯 Semua laporan akan dikirim ke nomor yang sama</strong></p>
+            </div>
+            
+            <div class="whatsapp-links">
+                <a href="https://wa.me/628996796810" class="whatsapp-link" target="_blank">📞 Hubungi Guru Anisa</a>
+            </div>
+        </div>
+        
+        <div class="report-form">
+            <h2 style="color: #2c3e50; margin-bottom: 20px;">Formulir Pelaporan</h2>
+            <p style="margin-bottom: 20px;">Silakan isi formulir di bawah ini untuk melaporkan pelanggaran yang terjadi di sekolah.</p>
+            
+            <div class="islamic-decoration">
+                "Sebaik-baik manusia adalah yang paling bermanfaat bagi orang lain" - HR. Ahmad
+            </div>
+            
+            <div class="system-info">
+                <p><strong>🚀 CARA KERJA:</strong></p>
+                <p>1. Isi formulir → 2. Klik kirim → 3. WhatsApp terbuka → 4. Tekan kirim di WhatsApp</p>
+                <p><strong>📞 Semua laporan menuju: 628996796810 (Guru Anisa)</strong></p>
+            </div>
+            
+            <div class="success-message" id="successMessage">
+                ✅ Laporan berhasil dikirim! Guru Anisa telah menerima notifikasi.
+            </div>
+            
+            <div class="error-message" id="errorMessage">
+                ❌ Terjadi kesalahan saat mengirim laporan. Silakan coba lagi.
+            </div>
+            
+            <form id="reportForm">
+                <div class="form-group">
+                    <label for="reporterName">Nama Pelapor (Opsional)</label>
+                    <input type="text" id="reporterName" placeholder="Nama Anda (jika ingin dirahasiakan, kosongkan)">
+                </div>
+
+                <div class="form-group">
+                    <label for="reporterPhone">Nomor WhatsApp Anda (Opsional)</label>
+                    <input type="tel" id="reporterPhone" placeholder="Contoh: 6281234567890 (untuk konfirmasi)">
+                    <small style="color: #666;">*Opsional, hanya jika ingin dihubungi kembali</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="reporterRole">Jabatan/Posisi (Opsional)</label>
+                    <select id="reporterRole">
+                        <option value="" selected>Pilih jabatan (opsional)</option>
+                        <option value="Bendahara">Bendahara</option>
+                        <option value="Pendidikan">Pendidikan</option>
+                        <option value="Guru">Guru</option>
+                        <option value="Siswa">Siswa</option>
+                        <option value="Staf TU">Staf TU</option>
+                        <option value="Orang Tua">Orang Tua</option>
+                        <option value="Lainnya">Lainnya</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="violationType">Jenis Pelanggaran</label>
+                    <select id="violationType" required>
+                        <option value="" disabled selected>Pilih jenis pelanggaran</option>
+                        <option value="Pelanggaran Akademik">Pelanggaran Akademik (menyontek, tidak mengerjakan tugas)</option>
+                        <option value="Pelanggaran Kedisiplinan">Pelanggaran Kedisiplinan (terlambat, bolos)</option>
+                        <option value="Pelanggaran Perilaku">Pelanggaran Perilaku (berkelahi, bullying)</option>
+                        <option value="Pelanggaran Fasilitas">Pelanggaran Terhadap Fasilitas Sekolah</option>
+                        <option value="Pelanggaran Seragam">Pelanggaran Seragam dan Kerapian</option>
+                        <option value="Pelanggaran Lainnya">Pelanggaran Lainnya</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="violationLocation">Lokasi Kejadian</label>
+                    <input type="text" id="violationLocation" placeholder="Contoh: Ruang kelas 9A, Lapangan sekolah, Mushola, dll" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="involvedStudents">Nama Siswa Terlibat</label>
+                    <input type="text" id="involvedStudents" placeholder="Nama siswa yang terlibat dalam pelanggaran" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="violationDescription">Deskripsi Pelanggaran</label>
+                    <textarea id="violationDescription" placeholder="Jelaskan secara detail kejadian pelanggaran yang terjadi" required></textarea>
+                </div>
+                
+                <div class="loading" id="loadingIndicator">
+                    <div class="spinner"></div>
+                    <p>Mempersiapkan pengiriman ke WhatsApp Guru Anisa...</p>
+                </div>
+                
+                <button type="submit" class="submit-btn" id="submitBtn">🚀 Kirim Laporan ke WhatsApp</button>
+            </form>
+
+            <div style="margin-top: 20px; padding: 15px; background: #f8f9fa; border-radius: 8px;">
+                <h3 style="color: #2c3e50; margin-bottom: 10px;">📋 Petunjuk Penggunaan:</h3>
+                <ol style="color: #666; padding-left: 20px;">
+                    <li>Isi semua informasi yang diminta</li>
+                    <li>Klik tombol "Kirim Laporan ke WhatsApp"</li>
+                    <li>Aplikasi WhatsApp akan terbuka otomatis</li>
+                    <li>Tekan tombol kirim (→) di aplikasi WhatsApp</li>
+                    <li>Laporan akan sampai ke Guru Anisa</li>
+                </ol>
+                <p style="color: #666; margin-top: 10px; font-style: italic;">*Bisa digunakan dari smartphone atau komputer</p>
+            </div>
+        </div>
+
+        <!-- Section Teman-teman -->
+        <div class="friends-section">
+            <h3 class="friends-title">👥 Special Thanks To My Amazing Team</h3>
+            <div class="friends-grid">
+                <div class="friend-card best-friend">
+                    <h4>🤝 Best Friend</h4>
+                    <p><strong>Mario</strong></p>
+                    <p>Always there when I need you!</p>
+                </div>
+                <div class="friend-card partner">
+                    <h4>💼 My Partner</h4>
+                    <p><strong>Bintang</strong></p>
+                    <p>Great teamwork makes dream work!</p>
+                </div>
+                <div class="friend-card partner">
+                    <h4>💼 My Partner</h4>
+                    <p><strong>Daffi</strong></p>
+                    <p>Thanks for the amazing collaboration!</p>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>&copy; 2023 SMP Prima Cendekia Islami. Semua hak dilindungi.</p>
+            <p>Laporan Anda akan ditangani dengan kerahasiaan oleh Guru Anisa.</p>
+            <div class="footer-credit">
+                <p>✅ Compatible dengan semua nomor WhatsApp</p>
+                <div class="team-credits">
+                    <div class="credit-badge">👨‍💻 Developer: Fairel</div>
+                    <div class="credit-badge">🤝 Best Friend: Mario</div>
+                    <div class="credit-badge">💼 Partner: Bintang</div>
+                    <div class="credit-badge">💼 Partner: Daffi</div>
+                </div>
+                <p style="margin-top: 10px; font-style: italic;">Terima kasih atas dukungan dan kerjasamanya! 🚀</p>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Konfigurasi nomor WhatsApp PENERIMA (tetap sama untuk semua user)
+        const WHATSAPP_RECEIVER = '628996796810'; // Nomor Guru Anisa
+
+        document.getElementById('reportForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            // Validasi form
+            const violationType = document.getElementById('violationType').value;
+            const violationLocation = document.getElementById('violationLocation').value;
+            const involvedStudents = document.getElementById('involvedStudents').value;
+            const violationDescription = document.getElementById('violationDescription').value;
+            
+            if (!violationType || !violationLocation || !involvedStudents || !violationDescription) {
+                showError('Harap lengkapi semua field yang wajib diisi!');
+                return;
+            }
+            
+            // Tampilkan loading indicator
+            showLoading(true);
+            
+            // Ambil data dari form
+            const reportData = {
+                reporterName: document.getElementById('reporterName').value || 'Tidak disebutkan',
+                reporterPhone: document.getElementById('reporterPhone').value || 'Tidak disebutkan',
+                reporterRole: document.getElementById('reporterRole').value || 'Tidak disebutkan',
+                violationType: violationType,
+                violationLocation: violationLocation,
+                involvedStudents: involvedStudents,
+                violationDescription: violationDescription,
+                timestamp: new Date().toLocaleString('id-ID'),
+                userAgent: navigator.userAgent
+            };
+            
+            try {
+                // Format pesan WhatsApp yang lengkap
+                const message = `*LAPORAN PELANGGARAN SEKOLAH*
+*SMP PRIMA CENDEKIA ISLAMI*
+
+📋 *Jenis Pelanggaran:* ${reportData.violationType}
+📍 *Lokasi Kejadian:* ${reportData.violationLocation}
+👥 *Siswa Terlibat:* ${reportData.involvedStudents}
+📝 *Deskripsi Pelanggaran:* ${reportData.violationDescription}
+
+👤 *Informasi Pelapor:*
+   - Nama: ${reportData.reporterName}
+   - Jabatan: ${reportData.reporterRole}
+   - WhatsApp: ${reportData.reporterPhone}
+
+⏰ *Waktu Laporan:* ${reportData.timestamp}
+🏫 *Sekolah:* SMP Prima Cendekia Islami
+
+_Semua laporan akan ditindaklanjuti oleh Guru Anisa_
+_"Bersama membangun karakter islami generasi cendekia"_
+
+---
+*System developed by Fairel*
+*Special thanks to: Mario, Bintang, Daffi*`;
+
+                // Kirim via WhatsApp
+                await sendWhatsAppMessage(message);
+                
+                // Simpan riwayat laporan di local storage (opsional)
+                saveReportToHistory(reportData);
+                
+                showSuccess('Laporan berhasil dikirim ke WhatsApp Guru Anisa!');
+                document.getElementById('reportForm').reset();
+                
+            } catch (error) {
+                console.error('Error:', error);
+                showError('Terjadi kesalahan saat mengirim laporan. Silakan coba lagi.');
+            } finally {
+                showLoading(false);
+            }
+        });
+        
+        // Fungsi untuk mengirim pesan WhatsApp
+        async function sendWhatsAppMessage(message) {
+            return new Promise((resolve, reject) => {
+                try {
+                    // Encode pesan untuk URL
+                    const encodedMessage = encodeURIComponent(message);
+                    
+                    // Buat URL WhatsApp
+                    const whatsappUrl = `https://wa.me/${WHATSAPP_RECEIVER}?text=${encodedMessage}`;
+                    
+                    // Buka WhatsApp dalam tab baru
+                    const newWindow = window.open(whatsappUrl, '_blank');
+                    
+                    if (newWindow) {
+                        // Beri waktu untuk memuat WhatsApp
+                        setTimeout(() => {
+                            resolve({ 
+                                success: true, 
+                                message: 'WhatsApp berhasil dibuka',
+                                receiver: WHATSAPP_RECEIVER
+                            });
+                        }, 1000);
+                    } else {
+                        // Fallback: redirect di window yang sama
+                        window.location.href = whatsappUrl;
+                        resolve({ success: true, message: 'Redirect ke WhatsApp' });
+                    }
+                } catch (error) {
+                    reject(error);
+                }
+            });
+        }
+
+        // Fungsi untuk menyimpan riwayat laporan (opsional)
+        function saveReportToHistory(reportData) {
+            try {
+                const history = JSON.parse(localStorage.getItem('reportHistory') || '[]');
+                history.unshift({
+                    ...reportData,
+                    id: Date.now(),
+                    status: 'sent'
+                });
+                
+                // Simpan maksimal 10 laporan terakhir
+                if (history.length > 10) {
+                    history.pop();
+                }
+                
+                localStorage.setItem('reportHistory', JSON.stringify(history));
+            } catch (error) {
+                console.log('Tidak bisa menyimpan riwayat:', error);
+            }
+        }
+        
+        function showLoading(show) {
+            const loading = document.getElementById('loadingIndicator');
+            const submitBtn = document.getElementById('submitBtn');
+            
+            if (show) {
+                loading.style.display = 'block';
+                submitBtn.disabled = true;
+                hideMessages();
+            } else {
+                loading.style.display = 'none';
+                submitBtn.disabled = false;
+            }
+        }
+        
+        function showSuccess(message) {
+            const successElement = document.getElementById('successMessage');
+            successElement.textContent = message;
+            successElement.style.display = 'block';
+            document.getElementById('errorMessage').style.display = 'none';
+            
+            // Auto-hide success message setelah 5 detik
+            setTimeout(() => {
+                successElement.style.display = 'none';
+            }, 5000);
+        }
+        
+        function showError(message) {
+            const errorElement = document.getElementById('errorMessage');
+            errorElement.textContent = message;
+            errorElement.style.display = 'block';
+            document.getElementById('successMessage').style.display = 'none';
+        }
+        
+        function hideMessages() {
+            document.getElementById('successMessage').style.display = 'none';
+            document.getElementById('errorMessage').style.display = 'none';
+        }
+
+        // Auto-focus pada field pertama saat halaman dimuat
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('violationType').focus();
+        });
+    </script>
+</body>
+</html>
